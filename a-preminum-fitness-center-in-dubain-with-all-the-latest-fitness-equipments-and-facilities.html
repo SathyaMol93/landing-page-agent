@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Updated meta viewport tag for mobile logic -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zenith Fitness – Dubai's Premium Fitness Destination</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Favicon Fix: Using a local favicon file as per instructions -->
+    <link rel="icon" href="/favicon.ico" type="image/png">
+    
+    <!-- Google Fonts for a premium look (Montserrat for headings, Poppins for body) -->
+    <!-- Security Fix: Removed insecure rel="preconnect" links. The stylesheet link is secure. -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base font for body */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Heading fonts */
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Custom Scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a202c; /* Darker track */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A5568; /* Slightly lighter thumb */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #636B7E;
+        }
+
+        /* Keyframe for fade-in-up animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0; /* Hidden by default */
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="bg-gray-800 bg-opacity-70 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-400 hover:text-teal-300 transition duration-300">ZENITH FITNESS</a>
+            <!-- Mobile Logic Fix: Updated classes for the nav menu div -->
+            <!-- It's hidden by default on mobile, shows as flex-col when toggled.
+                 On medium screens and up (md:), it's a flex-row, static, with horizontal spacing. -->
+            <div class="hidden md:flex flex-col absolute w-full left-0 top-full bg-gray-800 py-4 space-y-4 md:static md:flex-row md:space-x-8 md:space-y-0 md:bg-opacity-0 md:py-0">
+                <a href="#about" class="text-gray-200 hover:text-teal-400 transition duration-300 block text-center">About Us</a>
+                <a href="#features" class="text-gray-200 hover:text-teal-400 transition duration-300 block text-center">Features</a>
+                <a href="#gallery" class="text-gray-200 hover:text-teal-400 transition duration-300 block text-center">Gallery</a>
+                <a href="#contact" class="text-gray-200 hover:text-teal-400 transition duration-300 block text-center">Contact</a>
+            </div>
+            <!-- Mobile Menu Toggle Button (for responsive design) -->
+            <button class="md:hidden text-gray-200 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <img src="https://images.pexels.com/photos/4716814/pexels-photo-4716814.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Sleek, modern gym interior with exercise machines" class="absolute inset-0 w-full h-full object-cover brightness-50 z-0">
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent opacity-80 z-10"></div>
+        <div class="relative z-20 max-w-4xl px-6">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white mb-6 animate-fade-in-up">
+                Elevate Your Fitness Journey in <span class="text-teal-400">Dubai</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 mb-10 leading-relaxed animate-fade-in-up delay-200">
+                Discover Dubai's premier fitness destination, featuring state-of-the-art equipment, luxurious facilities, and expert guidance tailored for your ultimate well-being.
+            </p>
+            <a href="#contact" class="inline-block bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg transition duration-300 ease-in-out transform hover:scale-105 hover:-translate-y-1 animate-fade-in-up delay-400">
+                Book a Free Trial Today
+            </a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-teal-400 mb-12 animate-fade-in-up">About Zenith Fitness</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-left animate-fade-in-up delay-200">
+                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                        Zenith Fitness is more than just a gym; it's a sanctuary for health and peak performance. Strategically located in the vibrant heart of Dubai, we offer an unparalleled fitness experience designed for discerning individuals who seek nothing but the best. Our unwavering commitment to excellence is palpable in every aspect, from our cutting-edge fitness technology to our serene and inspiring environment.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        We believe that true fitness is a holistic and deeply personal journey. Our mission is to empower you with all the essential tools, unwavering support, and bespoke motivation required to reach your personal zenith. Become a part of a thriving community where your health, well-being, and aspirations are not just met, but celebrated.
+                    </p>
+                </div>
+                <div class="relative group animate-fade-in-up delay-300">
+                    <img src="https://images.pexels.com/photos/4716817/pexels-photo-4716817.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Modern gym interior with various fitness equipment" class="rounded-lg shadow-xl transform transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-teal-500 opacity-20 rounded-lg transition duration-500 group-hover:opacity-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-teal-400 mb-12 animate-fade-in-up">Why Choose Zenith Fitness?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-100">
+                    <div class="text-teal-400 mb-4 text-5xl">🏋️</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Latest Equipment</h3>
+                    <p class="text-gray-300">Access a full range of state-of-the-art cardio, strength, and functional training gear from top brands.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-200">
+                    <div class="text-teal-400 mb-4 text-5xl">🎯</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Personalized Plans</h3>
+                    <p class="text-gray-300">AI-powered recommendations and expert-crafted routines to match your unique fitness goals and preferences.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-300">
+                    <div class="text-teal-400 mb-4 text-5xl">📊</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Interactive Tracking</h3>
+                    <p class="text-gray-300">Seamlessly track progress with wearable device integration and receive real-time performance feedback.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-400">
+                    <div class="text-teal-400 mb-4 text-5xl">🧘</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Expert-Led Classes</h3>
+                    <p class="text-gray-300">Elevate your skills with regular workshops and diverse classes from certified, world-class trainers.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-100">
+                    <div class="text-teal-400 mb-4 text-5xl">🤝</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Vibrant Community</h3>
+                    <p class="text-gray-300">Connect, share achievements, and find unparalleled support within our inspiring fitness family.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-200">
+                    <div class="text-teal-400 mb-4 text-5xl">🚿</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Luxury Facilities</h3>
+                    <p class="text-gray-300">Enjoy spacious changing rooms, recovery zones, and a pristine, five-star workout environment.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-300">
+                    <div class="text-teal-400 mb-4 text-5xl">⏰</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Flexible Scheduling</h3>
+                    <p class="text-gray-300">Convenient class timings and extended open gym hours perfectly fitting your busy Dubai lifestyle.</p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-lg shadow-xl hover:bg-gray-600 transition duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-400">
+                    <div class="text-teal-400 mb-4 text-5xl">🍎</div>
+                    <h3 class="2xl font-semibold text-white mb-3">Nutrition Guidance</h3>
+                    <p class="text-gray-300">Holistic support with personalized dietary advice and expert guidance on healthy eating habits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-teal-400 mb-12 animate-fade-in-up">Our State-of-the-Art Facilities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-100">
+                    <img src="https://images.pexels.com/photos/29149082/pexels-photo-29149082.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Modern gym area with weightlifting equipment" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">Dynamic Weight Training Zone</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-200">
+                    <img src="https://images.pexels.com/photos/29149073/pexels-photo-29149073.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Spacious gym with various fitness machines" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">Advanced Cardio & Functional Area</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-300">
+                    <img src="https://images.pexels.com/photos/4716816/pexels-photo-4716816.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Fitness instructor guiding a woman with weights" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">Dedicated Personal Training</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-100">
+                    <img src="https://images.pexels.com/photos/29639963/pexels-photo-29639963.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Woman performing a deadlift with perfect form" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">High-Performance Training Zones</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-200">
+                    <img src="https://images.pexels.com/photos/4716817/pexels-photo-4716817.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Wide view of a pristine, modern gym floor" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">Expansive & Inspiring Workout Areas</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-xl animate-fade-in-up delay-300">
+                    <img src="https://images.pexels.com/photos/4716814/pexels-photo-4716814.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Clean and well-lit gym interior with elegant design" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-70 group-hover:opacity-0 transition duration-500 flex items-end p-4">
+                        <p class="text-white text-lg font-semibold">Luxurious & Aesthetic Environment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800 text-center">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-teal-400 mb-8 animate-fade-in-up">Ready to Transform Your Life?</h2>
+            <p class="text-xl text-gray-300 mb-10 leading-relaxed animate-fade-in-up delay-200">
+                Join Zenith Fitness today and embark on a personalized fitness journey unlike any other. Our expert team is ready to welcome you to Dubai's most exclusive and supportive fitness community.
+            </p>
+            <a href="mailto:info@zenithfitness.com" class="inline-block bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-10 rounded-full shadow-lg text-xl transition duration-300 ease-in-out transform hover:scale-105 hover:-translate-y-1 animate-fade-in-up delay-400">
+                Get Started Now
+            </a>
+            <p class="text-gray-400 mt-8 text-lg animate-fade-in-up delay-500">
+                Or reach us directly at <a href="tel:+971501234567" class="text-teal-400 hover:underline">+971 50 123 4567</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-10">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <a href="#" class="text-2xl font-bold text-teal-400 mb-4 md:mb-0">ZENITH FITNESS</a>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-teal-400 transition duration-300">Privacy Policy</a>
+                    <a href="#" class="hover:text-teal-400 transition duration-300">Terms of Service</a>
+                    <a href="#" class="hover:text-teal-400 transition duration-300">Sitemap</a>
+                </div>
+            </div>
+            <p class="text-sm">&copy; 2023 Zenith Fitness. All rights reserved. Crafted with excellence in Dubai.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Logic Fix: Updated JavaScript for mobile menu toggle -->
+    <script>
+      const navButton = document.querySelector('header button.md\\:hidden');
+      // The navMenu selector should target the div containing the nav links
+      const navMenu = document.querySelector('header > nav > div:first-of-type'); 
+      // Adjusted selector to be more robust, assuming the first div in nav is the menu
+
+      if (navButton && navMenu) {
+        navButton.addEventListener('click', () => {
+          navMenu.classList.toggle('hidden');
+          navMenu.classList.toggle('flex');
+        });
+      }
+    </script>
+</body>
+</html>

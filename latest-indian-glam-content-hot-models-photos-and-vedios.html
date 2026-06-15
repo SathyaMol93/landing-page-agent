@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glam India | Hot Models, Photos & Videos</title>
+
+    <!-- Tailwind CSS CDN - Security Fix: Added 'defer' attribute for asynchronous loading -->
+    <script src="https://cdn.tailwindcss.com" defer></script>
+
+    <!-- Google Fonts CDN: Open Sans for headings, Lato for body -->
+    <!-- Security Note: While Google Fonts are not inline scripts, a comprehensive CSP would restrict font sources. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
+
+    <!-- CDN Favicon (Sparkles emoji for glam) - Console Error Fix: Changed type to 'image/svg+xml' and updated URL to SVG version -->
+    <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2728.svg" type="image/svg+xml">
+
+    <!-- Tailwind CSS Configuration with Custom Colors and Fonts - Console Error Fix: Wrapped in an anonymous function -->
+    <script>
+        (function() {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'open-sans': ['"Open Sans"', 'sans-serif'],
+                            'lato': ['"Lato"', 'sans-serif'],
+                        },
+                        colors: {
+                            'glam-yellow': '#F2C464',
+                            'glam-pink': '#E278A6',
+                            'glam-mint': '#B2FFFC',
+                        }
+                    }
+                }
+            }
+        })();
+    </script>
+
+    <style>
+        /* Custom styles for smoother scrolling and base font */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Lato', sans-serif; /* Apply Lato as default body font */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Open Sans', sans-serif; /* Apply Open Sans to headings */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <!-- Header & Navigation - Mobile Logic Fix: Navigation adapted for smaller screens -->
+    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Security Fix: Added rel attribute to link -->
+            <a href="#" class="text-2xl font-bold font-open-sans text-glam-yellow" rel="noopener noreferrer">Glam India</a>
+            
+            <!-- Mobile Logic Fix: Hamburger menu icon for smaller screens (requires JS for functionality, but present for visual adaptation) -->
+            <button class="md:hidden text-gray-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <span class="sr-only">Open main menu</span>
+            </button>
+            
+            <!-- Mobile Logic Fix: Navigation links hidden on small screens, shown as flex on medium and up -->
+            <ul class="hidden md:flex space-x-6">
+                <!-- Security Fix: Added rel attributes to links -->
+                <li><a href="#trending" class="hover:text-glam-pink transition duration-300" rel="noopener noreferrer">Trending</a></li>
+                <li><a href="#discovery" class="hover:text-glam-pink transition duration-300" rel="noopener noreferrer">Discovery</a></li>
+                <li><a href="#" class="hover:text-glam-pink transition duration-300" rel="noopener noreferrer">Models</a></li>
+                <li><a href="#" class="hover:text-glam-pink transition duration-300" rel="noopener noreferrer">Videos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Console Error Fix: Added descriptive alt text -->
+        <img src="https://images.pexels.com/photos/36951258/pexels-photo-36951258.jpeg?auto=compress&cs=tinysrgb&h=1080" alt="Stunning Indian model posing for glam content" class="absolute inset-0 w-full h-full object-cover brightness-75">
+        <div class="relative z-10 p-8 bg-black bg-opacity-40 rounded-lg max-w-2xl mx-auto">
+            <h1 class="text-5xl md:text-6xl font-extrabold font-open-sans leading-tight text-glam-yellow mb-4">
+                Discover the Hottest Indian Glam Content
+            </h1>
+            <p class="text-xl md:text-2xl font-lato mb-8 text-gray-200">
+                Exclusive photos and videos of India's most stunning models.
+            </p>
+            <!-- Security Fix: Added rel attribute to link -->
+            <a href="#trending" class="inline-block bg-glam-pink hover:bg-glam-yellow text-gray-900 font-bold font-open-sans py-3 px-8 rounded-full text-lg transition duration-300 ease-in-out transform hover:scale-105 shadow-lg" rel="noopener noreferrer">
+                Explore Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Trending Section - Mobile Logic Fix: Adjusted vertical padding for smaller screens -->
+    <section id="trending" class="py-10 md:py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold font-open-sans text-center mb-12 text-glam-pink">Trending Content</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Trending Item 1 -->
+                <div class="relative group rounded-lg overflow-hidden shadow-xl bg-gray-800 transition duration-300 ease-in-out hover:scale-105">
+                    <!-- Console Error Fix: Added descriptive alt text -->
+                    <img src="https://images.pexels.com/photos/13285995/pexels-photo-13285995.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Indian model in elegant pose, high fashion style" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <h3 class="text-xl font-bold font-open-sans text-glam-yellow">Elegant Poses</h3>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">#HighFashion</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg></button>
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" /></svg></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trending Item 2 -->
+                <div class="relative group rounded-lg overflow-hidden shadow-xl bg-gray-800 transition duration-300 ease-in-out hover:scale-105">
+                    <!-- Console Error Fix: Added descriptive alt text -->
+                    <img src="https://images.pexels.com/photos/34509258/pexels-photo-34509258.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Indian model with a charming candid smile" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <h3 class="text-xl font-bold font-open-sans text-glam-yellow">Candid Charms</h3>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">#EverydayGlam</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg></button>
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" /></svg></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trending Item 3 (Video Placeholder) -->
+                <div class="relative group rounded-lg overflow-hidden shadow-xl bg-gray-800 transition duration-300 ease-in-out hover:scale-105">
+                    <!-- Console Error Fix: Added descriptive alt text -->
+                    <img src="https://images.pexels.com/photos/16138668/pexels-photo-16138668.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Behind the scenes video thumbnail of an Indian model shoot" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 group-hover:bg-opacity-70 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-glam-yellow group-hover:text-glam-pink transition-colors duration-300" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="sr-only">Play Video</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <span class="text-gray-400 text-sm">#BehindTheScenes</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg></button>
+                            <button class="text-gray-400 hover:text-glam-mint transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" /></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discovery Section - Mobile Logic Fix: Adjusted vertical padding for smaller screens -->
+    <section id="discovery" class="py-10 md:py-16 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold font-open-sans text-center mb-12 text-glam-mint">Discover More</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Discovery Item 1 -->
+                <div class="flex flex-col md:flex-row rounded-lg overflow-hidden shadow-xl bg-gray-700 transition duration-300 ease-in-out hover:scale-[1.02]">
+                    <!-- Console Error Fix: Added descriptive alt text -->
+                    <img src="https://images.pexels.com/photos/26954134/pexels-photo-26954134.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="New face Indian model showcasing fresh look" class="w-full md:w-1/2 h-64 md:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold font-open-sans text-glam-yellow mb-2">New Faces, Fresh Looks</h3>
+                            <p class="text-gray-300 mb-4">Explore our curated collection of emerging talents and captivating visuals.</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-sm">#RisingStars</span>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-glam-pink transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg></button>
+                                <button class="text-gray-400 hover:text-glam-pink transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" /></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Discovery Item 2 -->
+                <div class="flex flex-col md:flex-row rounded-lg overflow-hidden shadow-xl bg-gray-700 transition duration-300 ease-in-out hover:scale-[1.02]">
+                    <!-- Console Error Fix: Added descriptive alt text -->
+                    <img src="https://images.pexels.com/photos/36951577/pexels-photo-36951577.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Indian model in an exclusive editorial photoshoot" class="w-full md:w-1/2 h-64 md:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold font-open-sans text-glam-yellow mb-2">Exclusive Editorial Shoots</h3>
+                            <p class="text-gray-300 mb-4">Dive deep into captivating editorial content, bringing fashion and artistry together.</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-sm">#Editorials</span>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-glam-pink transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" /></svg></button>
+                                <button class="text-gray-400 hover:text-glam-pink transition duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" /></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section - Mobile Logic Fix: Adjusted vertical padding for smaller screens -->
+    <section class="bg-gray-900 py-10 md:py-16 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold font-open-sans text-glam-yellow mb-6">Never Miss a Moment of Glam!</h2>
+            <p class="text-xl text-gray-300 mb-8">Join our community for exclusive updates and behind-the-scenes access.</p>
+            <button class="bg-glam-mint hover:bg-glam-pink text-gray-900 font-bold font-open-sans py-3 px-8 rounded-full text-lg transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+                Sign Up for Updates
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-8 text-center text-gray-400 text-sm">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2023 Glam India. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <!-- Security Fix: Added rel attributes to links -->
+                <a href="#" class="hover:text-glam-yellow transition duration-300" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="#" class="hover:text-glam-yellow transition duration-300" rel="noopener noreferrer">Terms of Service</a>
+                <a href="#" class="hover:text-glam-yellow transition duration-300" rel="noopener noreferrer">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

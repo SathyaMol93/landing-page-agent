@@ -1,0 +1,9 @@
+python-dotenv==1.2.2
+requests==2.34.2
+duckduckgo-search
+google-genai
+aisuite
+fastapi
+uvicorn
+jinja2
+pytest

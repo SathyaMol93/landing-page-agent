@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Agent | AI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googleai.svg">
+    <style>
+        .step-active { color: #3b82f6; font-weight: bold; }
+        .step-completed { color: #10b981; }
+        .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+    <div class="max-w-4xl mx-auto py-12 px-4">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-slate-900 mb-2">Agentic Landing Page Generator</h1>
+            <p class="text-slate-600">Hybrid AI Workflow (Local Research + Cloud Generation)</p>
+        </header>
+
+        <!-- Input Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-slate-800">What are we building today?</h2>
+            <div class="space-y-4">
+                <textarea id="intent" rows="3" 
+                    class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                    placeholder="Describe your product idea (e.g., 'A subscription box for organic tea for developers')"></textarea>
+                <button id="generateBtn" onclick="startPipeline()" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg active:scale-[0.98]">
+                    Generate Landing Page
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div id="progressCard" class="hidden bg-white rounded-2xl shadow-lg p-8 transition-all">
+            <h3 class="text-lg font-bold mb-6 text-slate-800 flex items-center">
+                <span class="mr-2">🚀</span> Pipeline Progress
+            </h3>
+            <div id="statusList" class="space-y-6 relative">
+                <!-- Status steps will be injected here -->
+            </div>
+            
+            <!-- Result Section -->
+            <div id="resultSection" class="hidden mt-8 pt-8 border-t border-slate-100 text-center">
+                <p class="text-green-600 font-bold mb-4">✨ Generation Complete!</p>
+                <a id="downloadBtn" href="#" download
+                    class="inline-flex items-center px-8 py-3 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-all font-semibold">
+                    <span class="mr-2">⬇️</span> Download HTML
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTaskId = null;
+
+        async function startPipeline() {
+            const intent = document.getElementById('intent').value;
+            if (!intent) return alert('Please enter a product idea.');
+
+            // UI Reset
+            document.getElementById('generateBtn').disabled = true;
+            document.getElementById('generateBtn').innerText = 'Initializing Agent...';
+            document.getElementById('progressCard').classList.remove('hidden');
+            document.getElementById('statusList').innerHTML = '';
+            document.getElementById('resultSection').classList.add('hidden');
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ intent })
+                });
+                const data = await response.json();
+                currentTaskId = data.task_id;
+                pollProgress();
+            } catch (err) {
+                alert('Failed to start pipeline. Is the server running?');
+                resetUI();
+            }
+        }
+
+        async function pollProgress() {
+            const interval = setInterval(async () => {
+                const res = await fetch(`/progress/${currentTaskId}`);
+                const data = await res.json();
+
+                updateUI(data.steps);
+
+                if (data.status === 'completed') {
+                    clearInterval(interval);
+                    showResult(data.filename);
+                } else if (data.status === 'error') {
+                    clearInterval(interval);
+                    alert('Pipeline Error: ' + data.message);
+                    resetUI();
+                }
+            }, 1500);
+        }
+
+        function updateUI(steps) {
+            const list = document.getElementById('statusList');
+            list.innerHTML = steps.map((step, i) => `
+                <div class="flex items-start">
+                    <div class="mr-4 mt-1">
+                        ${step.completed ? '✅' : (i === steps.length - 1 ? '🔵' : '⚪')}
+                    </div>
+                    <div>
+                        <p class="${step.completed ? 'step-completed' : 'step-active'} ${!step.completed && i === steps.length - 1 ? 'pulse' : ''}">
+                            ${step.text}
+                        </p>
+                        <p class="text-xs text-slate-400 font-mono">${step.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showResult(filename) {
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('downloadBtn').href = `/download/${filename}`;
+            document.getElementById('downloadBtn').innerText = `Download ${filename}`;
+            document.getElementById('generateBtn').innerText = 'Generate Another';
+            document.getElementById('generateBtn').disabled = false;
+        }
+
+        function resetUI() {
+            document.getElementById('generateBtn').disabled = false;
+            document.getElementById('generateBtn').innerText = 'Generate Landing Page';
+        }
+    </script>
+</body>
+</html>
